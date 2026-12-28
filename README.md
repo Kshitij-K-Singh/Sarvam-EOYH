@@ -49,6 +49,8 @@ Requests over a limit return HTTP `429` with `Retry-After` in seconds. Set eithe
 
 ## Play the demo
 
+Watch the [90-second Kaansen demo video](demo/Kaansen.mp4). It follows a live listening game through Noise Arena, Voice DNA, Challenge Studio and a blind Language League round.
+
 1. **Play** loads three rounds. Press Space or tap play. Use the four choices or A–D. The first submitted answer locks. The replay arrow returns to the start.
 2. **Noise Arena** mixes the voice with a station, traffic or market at 25%, 50%, 75% or 100%. Changing the mix requires another listen. The app, recognizer and report all use the same deterministic WAV. Percentages are control positions, independent of system volume.
 3. **Voice DNA** shows your pick, the model's reading, the intended answer, the script and transcript. Inspect the quiet and mixed versions, slow playback to 0.75×, or generate a live words-versus-digits comparison. Download the WAVs and JSON together or export JSON alone. Local notes stay in the page until saved or exported.
@@ -56,7 +58,7 @@ Requests over a limit return HTTP `429` with `Retry-After` in seconds. Set eithe
 5. **Studio** lets you choose an opening topic, language and difficulty. Optional adaptive difficulty moves one step up after a correct answer and one step down after a miss. A sample set uses recorded prompts with locally varied choices. Live sets use newly generated scripts.
 6. **See score** after the last round compares the player's score with completed model analyses. Select a recording to reopen Voice DNA.
 
-The original film demonstrates two real API-backed rounds recorded using Bulbul v4 Flash before the Pro update. In Hindi at 75% traffic, the player and Saaras both picked ₹1,111. In Tamil, the demo player chose seat 61 and Saaras correctly identified 62. New Studio rounds vary each time.
+The video uses live Bulbul v4 Pro speech and Saaras v4 analysis. Its choices are scripted for the story, including a deliberate miss on the train seat. The Tamil Studio and blind League rounds were captured in separate sessions.
 
 ## Five Sarvam integrations
 
