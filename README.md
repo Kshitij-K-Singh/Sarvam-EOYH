@@ -82,6 +82,47 @@ A recognition mismatch is a prompt for human review. Prism's displayed probabili
 
 Next.js App Router, React and TypeScript run on one Node process with writable local disk. The browser uses WaveSurfer to draw the decoded waveform. The server stores a bounded set of rounds for one hour or until restart and ties them to an HTTP-only browser session cookie. API clients must retain the cookie from round creation for later round actions, blind clips and reports. Production uses a `Secure` cookie, so serve the app over HTTPS. The player history and unsaved notes live in the browser tab. Refreshing starts a fresh game.
 
+```mermaid
+flowchart TD
+    browser["Browser: React game and WaveSurfer"]
+
+    subgraph server["Next.js server (one Node.js process)"]
+        api["API routes: rounds, clips and reports"]
+        game["Game logic: create rounds, lock answers and analyze"]
+        sessions["In-memory round state"]
+        mixer["Deterministic WAV mixer"]
+        speech["Live speech generation"]
+        provider["Sarvam REST adapter"]
+        baseline["Offline recognition: precomputed Whisper transcripts"]
+        reports["Report sharing"]
+
+        api --> game
+        api -->|Clip playback| mixer
+        game <--> sessions
+        game -->|Mix locked with answer| mixer
+        game -->|Live scripts and translation| provider
+        game -->|Live prompts and variants| speech
+        speech --> provider
+        mixer -->|Live analysis| provider
+        mixer -->|Sample analysis| baseline
+        game -->|Share with consent| reports
+    end
+
+    browser -->|HTTP requests with session cookie| api
+    api -->|Round data, WAVs and reports| browser
+
+    subgraph disk["Local disk"]
+        samples["Published speech and bundled ambience WAVs"]
+        cache["Generated speech cache"]
+    end
+
+    samples --> mixer
+    cache --> mixer
+    speech -->|Read and write generated speech| cache
+    provider <-->|Live API calls| sarvam["Sarvam: 105B, Translate, Bulbul, Saaras and Prism"]
+    reports -->|Reports and generated voice files| supabase["Optional Supabase database and private bucket"]
+```
+
 | Route | Role |
 | --- | --- |
 | GET /api/rounds | Returns whether a live key is configured and initializes the player session. |
