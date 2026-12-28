@@ -5,8 +5,5 @@ export default defineConfig({
   workers: 1,
   use: {
     baseURL: process.env.TEST_URL || "http://localhost:3000",
-    launchOptions: {
-      executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
-    },
   },
 });
