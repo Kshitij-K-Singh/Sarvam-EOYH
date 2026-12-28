@@ -1,0 +1,12 @@
+*
+!package.json
+!package-lock.json
+!next.config.ts
+!postcss.config.mjs
+!tsconfig.json
+!assets/
+!src/
+!scripts/
+scripts/*
+!scripts/samples.mjs
+!scripts/voices.json

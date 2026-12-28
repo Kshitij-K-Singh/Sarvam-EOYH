@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
+  output: process.env.KAANSEN_STANDALONE === "1" ? "standalone" : undefined,
   devIndicators: false,
   serverExternalPackages: ["undici"],
   allowedDevOrigins: process.env.CODEX_PREVIEW_HOST
