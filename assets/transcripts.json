@@ -1,0 +1,394 @@
+{
+ "552ac2c98aeef0b3911e99d0709e934997a5cb258b42224c885ec29faca93abf": {
+  "id": "city",
+  "scene": "quiet",
+  "level": 0,
+  "model": "Whisper small",
+  "text": "So, Tamil Sylvie, Satish will reach in 10 minutes. That was like 45 minutes ago, Machaa.",
+  "language": "en"
+ },
+ "5acbb6c7a897b4cac3fc16bfd456cd4c8862cc765315d62fadc8623b46959650": {
+  "id": "lang-bn",
+  "scene": "quiet",
+  "level": 0,
+  "model": "Whisper small",
+  "text": "बा, इटा तो वशादारून. सर्वम ए आईर शाते आपना निजेर भाशाय कथा बाला अखुन उप्पुन तो सहोज हो एग आचे.",
+  "language": "bn"
+ },
+ "d139c9c1dd640537ad0d0c134ac83454d14d23bcafd47319e46e4a9c0423ce4e": {
+  "id": "lang-gu",
+  "scene": "quiet",
+  "level": 0,
+  "model": "Whisper small",
+  "text": "वा! आखु बच्सरस चे! ववे सर्वम एए साथे तमारी पोतानी भाशामा वाचित कर्वी कुप सरर बनी डईचे",
+  "language": "gu"
+ },
+ "4c03ad4427ecc88a285d6107a7fb3aa50ea6fcdfce26f8409400000840c78d8d": {
+  "id": "lang-hi",
+  "scene": "quiet",
+  "level": 0,
+  "model": "Whisper small",
+  "text": "वा! यह बहुत अच्छा है! अब सर्वम एः आई के साथ अपनी बाशा में बाच्छित करना बहुत असान हो गया है!",
+  "language": "hi"
+ },
+ "ea39760070b1509f44db365d50214e107cd3998bcfee1f3cb1eace7ab5345763": {
+  "id": "lang-kn",
+  "scene": "quiet",
+  "level": 0,
+  "model": "Whisper small",
+  "text": "अद्बुत्ता, इदू अद्बुत्ता इगू सर्वम एई आई जोतेगे निम्मस्वन्त बाशे यली मातनादू तुम्भा सुलब हो आगी दे",
+  "language": "kn"
+ },
+ "c9bb38d2d213d4014cc18a38ad8c87570ddb866d81dbe82f148883e4dec3d317": {
+  "id": "lang-ml",
+  "scene": "quiet",
+  "level": 0,
+  "model": "Whisper small",
+  "text": "अदिश्य एदरम आनु, सर्वम एई आई अग्योड, इपोल तांगल को स्वन्दम भाशे लिए समसारिकिन तद, वलरे एलुप्पम आई लिकिनु.",
+  "language": "ml"
+ },
+ "2904d4b069dbd7a07b739f39887b742e3017035db4bc2213ea5f157a6964e811": {
+  "id": "lang-mr",
+  "scene": "quiet",
+  "level": 0,
+  "model": "Whisper small",
+  "text": "वा, हे अद्बुता है, आता सर्वं A.I सोबत तुम चा स्वताजा भाशेद बोलने कुप सोपेजा ले आ है.",
+  "language": "mr"
+ },
+ "fa156766371382c93e47a4e546783ae3f600fb1f0b7bb3f482eee440696d9c9a": {
+  "id": "lang-od",
+  "scene": "quiet",
+  "level": 0,
+  "model": "Whisper small",
+  "text": "बा, एह अत्यंता चम्वत कारो, सरवम ए आई सहीत आपनांकर निजस्वा बहासा वेवाशा करी, कोत्धा बारता करी बा एभे बोवुत सहथ वोईगलानी.",
+  "language": "mr"
+ },
+ "e6f1b726c36beca895ab412b2a4a98624955b98a34f1fb0bf92c257889fdfbb3": {
+  "id": "lang-pa",
+  "scene": "quiet",
+  "level": 0,
+  "model": "Whisper small",
+  "text": "वाईता कमाल है, कुड सर्वम ए अईनाल अपनी पाशाविच गल्बात करना बहुत सोखा होगया है",
+  "language": "hi"
+ },
+ "4eced452f50d5a1b976e8a9231aef3d1e54234a9b99158530a36b92105728851": {
+  "id": "lang-ta",
+  "scene": "quiet",
+  "level": 0,
+  "model": "Whisper small",
+  "text": "ஆச்சரியம் இது மிகவும் சிறப்பாக உள்ளது சரவம் ஏயாய் உடன் இப்போது உங்களுக்கு சொந்த முழிலையைப் பேசுவது மிகவும் எழிதாகிவிட்டது.",
+  "language": "ta"
+ },
+ "6528fab8f9e83bcbd6c8d2659e1a4dc0425ffa511d84f5dd15cbc4419fbda62c": {
+  "id": "lang-te",
+  "scene": "quiet",
+  "level": 0,
+  "model": "Whisper small",
+  "text": "अब्ब, इदि अद्वूतम, इप्वडु सर्वन एई आई तो नी स्वन्तबाशल वो मात लाड़म चाला सुलबम आएंदि",
+  "language": "te"
+ },
+ "a5740908af40f5df74efc4c97f7ad6e68c1bea38ce04dd853e336422651261a9": {
+  "id": "payment",
+  "scene": "quiet",
+  "level": 0,
+  "model": "Whisper small",
+  "text": "अपके पोस्नल लुन की इस महीने की EMI 12,450 रब पाच अक्तुबर को दीू थी",
+  "language": "hi"
+ },
+ "1b08128e6a3a01712760f85469ae38633f0117eca23c20d932837e091835ef68": {
+  "id": "rail",
+  "scene": "quiet",
+  "level": 0,
+  "model": "Whisper small",
+  "text": "कोछ बी फोर, सीट सट्टाएस लोओर बत",
+  "language": "hi"
+ },
+ "94d399c2b4569b519aacc910618490076cc49e5685581b2f10bd32b6fbeac3a4": {
+  "id": "city",
+  "scene": "market",
+  "level": 100,
+  "model": "Whisper small",
+  "text": "So, we will reach in 10 minutes. That was like 45 minutes.",
+  "language": "en"
+ },
+ "97e1725ae092ffdf4eaada66ff3cea584685fe301a3b4b90593c3eb151feaaf6": {
+  "id": "city",
+  "scene": "market",
+  "level": 25,
+  "model": "Whisper small",
+  "text": "So Tamil Sylvie, Satish will reach in 10 minutes. That was like 45 minutes ago, man.",
+  "language": "en"
+ },
+ "fcee8d6526e817542e2985416b0c7185252ef59c838d75bac2ffe4c0329f4a5b": {
+  "id": "city",
+  "scene": "market",
+  "level": 50,
+  "model": "Whisper small",
+  "text": "So, Thamizh will be, Satish will reach in 10 minutes. That was like 45 minutes ago, man.",
+  "language": "en"
+ },
+ "e0a2eeac6e45419505af9705576636d99bc4e60b2bbc23a2534045086695cf8d": {
+  "id": "city",
+  "scene": "market",
+  "level": 75,
+  "model": "Whisper small",
+  "text": "So, the minutes will be, the scientists will reach in 10 minutes. That was like 45 minutes ago, machaa.",
+  "language": "en"
+ },
+ "08e8f684f654e6f4804f562424833b4499e29c94e154ec6803f4f84f17ea2fa9": {
+  "id": "city",
+  "scene": "station",
+  "level": 100,
+  "model": "Whisper small",
+  "text": "So, we will reach in 10 minutes, that was like 45 minutes ago.",
+  "language": "en"
+ },
+ "700141ef48d5968d708a38ecb301f45caee759609b6f3f9345b5dffa2d8411e6": {
+  "id": "city",
+  "scene": "station",
+  "level": 25,
+  "model": "Whisper small",
+  "text": "So, Tamil Sylvie, Satish will reach in 10 minutes. That was like 45 minutes ago, machaa.",
+  "language": "en"
+ },
+ "304dd3a120791158b836549131c97575c23c8b96a7fcf06ba453c28b4efe20c4": {
+  "id": "city",
+  "scene": "station",
+  "level": 50,
+  "model": "Whisper small",
+  "text": "So, Tamil Selvi said she will reach in 10 minutes. That was like 45 minutes ago, macha.",
+  "language": "en"
+ },
+ "03bdb95b7f1b933840d63d6813a5b395af6e003e2ae52b7b56380c25c423a960": {
+  "id": "city",
+  "scene": "station",
+  "level": 75,
+  "model": "Whisper small",
+  "text": "So, the medicine will be said she will reach in 10 minutes. That was like 45 minutes ago, macha.",
+  "language": "en"
+ },
+ "646a89c87c7693a4a42254baec840bdfcd415d491acf22532ae49460a5538ea6": {
+  "id": "city",
+  "scene": "traffic",
+  "level": 100,
+  "model": "Whisper small",
+  "text": "So, Thomas will be sexual for each 10 minutes. That was like 25 minutes in a row.",
+  "language": "en"
+ },
+ "4d386fa792fd6d7217cb6c7376641427e971503ce37c3554b97969de1d1db5c0": {
+  "id": "city",
+  "scene": "traffic",
+  "level": 25,
+  "model": "Whisper small",
+  "text": "So Tamil Selvi Satish will reach in 10 minutes, that was like 45 minutes ago, macha.",
+  "language": "en"
+ },
+ "aaf7bef4338cdc270c124389908956a28eea6d5e9803853d9bc12c0d13bf7bd8": {
+  "id": "city",
+  "scene": "traffic",
+  "level": 50,
+  "model": "Whisper small",
+  "text": "So Tamil Selvi Satish will reach in 10 minutes that was like 45 minutes ago",
+  "language": "en"
+ },
+ "88dcaf28237de75c53d9e3c5c194a39f8b3827a749374aa0b4c2c96024e609ba": {
+  "id": "city",
+  "scene": "traffic",
+  "level": 75,
+  "model": "Whisper small",
+  "text": "So Tamil Selvi satisfaction will reach in 10 minutes that was like 45 minutes",
+  "language": "en"
+ },
+ "66536802c11673cd768b56ff9ba396057773fb27efe0e0c11de8c649e6c7fe84": {
+  "id": "payment",
+  "scene": "market",
+  "level": 100,
+  "model": "Whisper small",
+  "text": "अखके पोस्नलोंकी इस्वन्नेकी यह मैं 12,000-450 रुबघ वाज अक्तुबर को दीव फीज",
+  "language": "hi"
+ },
+ "c0bab1fbc46c3782aeeee92e61bbf863ac9d5218fbdac589fec4266bf0b3c326": {
+  "id": "payment",
+  "scene": "market",
+  "level": 25,
+  "model": "Whisper small",
+  "text": "अपके पोस्नल लोन की इस महीने की EMI 12,450 रुब है पाच अक्तबर को दीू थी",
+  "language": "hi"
+ },
+ "ecdea36aa7287adda078345c57ddda87b52c940b538dbbaa133e36c127e59fa7": {
+  "id": "payment",
+  "scene": "market",
+  "level": 50,
+  "model": "Whisper small",
+  "text": "अगके पोस्नल लों की इस वहने की EMI 12,450 रब है पाच अक्तुबर को दीू थी",
+  "language": "hi"
+ },
+ "da4b8e7a046e0548910186683e5f9a58803c9522c0326df4a12081d34421ace2": {
+  "id": "payment",
+  "scene": "market",
+  "level": 75,
+  "model": "Whisper small",
+  "text": "अक के पोस्नल लोंकी इस्वलने की, EMI 12,450 रुब है, पाज अक्तुबर को दूई थी",
+  "language": "hi"
+ },
+ "f1cf8cb2669242bdbf240dc8a4f953c20d4d587c529cac79d3d0db359edf753d": {
+  "id": "payment",
+  "scene": "station",
+  "level": 100,
+  "model": "Whisper small",
+  "text": "अखके उखोसनलोंकी इस वहमीकी ये मैं 12,450 रब है पाज अख्टुबल को दूगती",
+  "language": "hi"
+ },
+ "b6a826133c0c4bf690c0cd1d6d50136285ec6baf839966dddb639fe5a8edc0fb": {
+  "id": "payment",
+  "scene": "station",
+  "level": 25,
+  "model": "Whisper small",
+  "text": "अपके पोस्नल लुन की इस महीनी की EMI 12,450 रुब है पाच अक्तुबर को दीू थी",
+  "language": "hi"
+ },
+ "8764df7bf306a31dd1c687b24e596b03b54b13ae3d3e2b231f430dd537974ff8": {
+  "id": "payment",
+  "scene": "station",
+  "level": 50,
+  "model": "Whisper small",
+  "text": "अखके पोस्नल लुन की इस महीनी की EMI 12,450 रुब है पाच अक्तुबर को दीू थी",
+  "language": "hi"
+ },
+ "1015b26d5cedb394de2fe1c34e3955a5f8706ea2512db0f743a0c6b49a98f2eb": {
+  "id": "payment",
+  "scene": "station",
+  "level": 75,
+  "model": "Whisper small",
+  "text": "अख्के वोस्नलोंकी इस महीनी की EMI 12,450 रुब है पाच अक्तुबर को दुई थी",
+  "language": "hi"
+ },
+ "f4b2824d931143fbc1bd99e29a22554806c34ada03c285c18ae885fb2fb256dc": {
+  "id": "payment",
+  "scene": "traffic",
+  "level": 100,
+  "model": "Whisper small",
+  "text": "अपके पोस्नल लोंकी इस्वंगी की EMI-12455 वाज अच्वाँ तुप्र पुद्योंकी",
+  "language": "hi"
+ },
+ "3f871dcc59aff60db95d2361ebd6a71f051e864fe0879c21f0f2de7518161f68": {
+  "id": "payment",
+  "scene": "traffic",
+  "level": 25,
+  "model": "Whisper small",
+  "text": "अपके पोस्नल लुन की इस वहनी की EMI 12,450 रुब है, पाच अक्तुबर को दूई थी",
+  "language": "hi"
+ },
+ "d4eb85a219b18de48517c9b9054d86f9ed2f485fc561a75c7cdb1f78d13fbc46": {
+  "id": "payment",
+  "scene": "traffic",
+  "level": 50,
+  "model": "Whisper small",
+  "text": "अपके पोस्नल लुन की इस वहनी की EMI 12,450 रुब है पाच अक्तुबर को दुई थी",
+  "language": "hi"
+ },
+ "006493c640e511939f80a2e17b0a3760ca797bbb961f1874731db3003093ab02": {
+  "id": "payment",
+  "scene": "traffic",
+  "level": 75,
+  "model": "Whisper small",
+  "text": "अपके पोस्नलों की इस वहने की EMI 12,450 रुब है पाच अप्तिबोग के लिए थी",
+  "language": "hi"
+ },
+ "f96daff52a16e7f631406df2af14167919dee2c979d7326fb95b707d457e1dc6": {
+  "id": "rail",
+  "scene": "market",
+  "level": 100,
+  "model": "Whisper small",
+  "text": "कोडा भीपो, सीट सब टाइस, दो अगर",
+  "language": "hi"
+ },
+ "97abc1f16a8fd48f8fd66d105d79273e8f00b62602ec63af8a1e2307e3af0317": {
+  "id": "rail",
+  "scene": "market",
+  "level": 25,
+  "model": "Whisper small",
+  "text": "कोछ बी फोड, सीट सत्टाएस लोवर्ट",
+  "language": "hi"
+ },
+ "d75494363c63e5256e9300da129df7c6afd91a0a81fb404ba7bd75b48e079e73": {
+  "id": "rail",
+  "scene": "market",
+  "level": 50,
+  "model": "Whisper small",
+  "text": "कोछ बी फोड, सीट सट्टाएस लोओर बर्द",
+  "language": "hi"
+ },
+ "6fec88460841502466c2b143375e1fad0161a3d000b3f603d13f8463b1b79431": {
+  "id": "rail",
+  "scene": "market",
+  "level": 75,
+  "model": "Whisper small",
+  "text": "कोछ बीखो, सीट सब टाइस लोग बर्द",
+  "language": "hi"
+ },
+ "e1ad37b90468359756387489e8a0c08313f6c304f64d7bb7d78684463bb7dd73": {
+  "id": "rail",
+  "scene": "station",
+  "level": 100,
+  "model": "Whisper small",
+  "text": "पूच बीखो, सीट सत्टाइस, दोवर बोट",
+  "language": "hi"
+ },
+ "2e05a2a6951c447986e2e80c9b6f83936923539724cdd4cbf5da67bbd95d0743": {
+  "id": "rail",
+  "scene": "station",
+  "level": 25,
+  "model": "Whisper small",
+  "text": "कोछ बी फोर, सीट सत्टाइस लोओर बर्त",
+  "language": "hi"
+ },
+ "554c1f6c8b883369488afff97c12a98b9692bd5680a022a16fd9ec1f10597c9e": {
+  "id": "rail",
+  "scene": "station",
+  "level": 50,
+  "model": "Whisper small",
+  "text": "कोछ बी फोर, सीट सत्टाएस लोओर बर्ठ्ट",
+  "language": "hi"
+ },
+ "25e86744a98a2fd147fd4a3dc3f95bec216e4f7eb58d8aee6941901fe78832d6": {
+  "id": "rail",
+  "scene": "station",
+  "level": 75,
+  "model": "Whisper small",
+  "text": "कोछ बी फोड, सीट सत्टाइस लोओर बर्ठ्ट",
+  "language": "hi"
+ },
+ "c63fe6583710c10042f93a78c2beb7fbf1aaacebb1dcf8aec2f948dd2932bb17": {
+  "id": "rail",
+  "scene": "traffic",
+  "level": 100,
+  "model": "Whisper small",
+  "text": "कोछ भी फोड, सीट सब ताएख नोध बोड",
+  "language": "hi"
+ },
+ "a85832741621b58690a0c0173fca633cd568b7497f2b3d8e476aaf485b91be7e": {
+  "id": "rail",
+  "scene": "traffic",
+  "level": 25,
+  "model": "Whisper small",
+  "text": "कोछ बी फोर, सीट सट्टाइस लोगर बर्ट",
+  "language": "hi"
+ },
+ "e1b6babc75e15bb23a10b02b10f11ea5a7199da50acc157497f3f5c53373f31c": {
+  "id": "rail",
+  "scene": "traffic",
+  "level": 50,
+  "model": "Whisper small",
+  "text": "कोछ भी फोड, सीट सब ताइस लोओर बर्ठ्ट",
+  "language": "hi"
+ },
+ "3953b373db176c13a44bd242c7f11771a58d5f885914003e2f95933bc7aeeba0": {
+  "id": "rail",
+  "scene": "traffic",
+  "level": 75,
+  "model": "Whisper small",
+  "text": "कोछ भी फोड, सीट सब ताइस लोओर भर्द",
+  "language": "hi"
+ }
+}

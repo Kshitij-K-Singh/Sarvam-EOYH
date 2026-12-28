@@ -1,0 +1,48 @@
+{
+  "name": "kaansen",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "samples": "node scripts/samples.mjs",
+    "format": "prettier --write src tests scripts *.ts *.mts *.mjs package.json tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.0",
+    "@fontsource/noto-sans-bengali": "^6.0.0",
+    "@fontsource/noto-sans-devanagari": "^6.0.0",
+    "@fontsource/noto-sans-gujarati": "^6.0.0",
+    "@fontsource/noto-sans-gurmukhi": "^6.0.0",
+    "@fontsource/noto-sans-kannada": "^6.0.0",
+    "@fontsource/noto-sans-malayalam": "^6.0.0",
+    "@fontsource/noto-sans-oriya": "^6.0.0",
+    "@fontsource/noto-sans-tamil": "^6.0.0",
+    "@fontsource/noto-sans-telugu": "^6.0.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "postcss": "^8.5.35",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "undici": "^8.14.1",
+    "wavesurfer.js": "^8.1.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
