@@ -1,11 +1,13 @@
-import { respond, start, startInput } from "@/lib/game";
+import { start, startInput } from "@/lib/game";
+import { playerStatus, readJson, write } from "@/lib/api";
 import { hasKey } from "@/lib/provider";
 export function POST(req: Request) {
-  return respond(async () => start(startInput.parse(await req.json())));
-}
-export function GET() {
-  return Response.json(
-    { live: hasKey() },
-    { headers: { "Cache-Control": "no-store" } },
+  return write(
+    req,
+    async (player) => start(startInput.parse(await readJson(req)), player),
+    true,
   );
+}
+export function GET(req: Request) {
+  return playerStatus(req, hasKey());
 }

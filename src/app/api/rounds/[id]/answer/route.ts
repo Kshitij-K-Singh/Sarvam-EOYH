@@ -1,9 +1,12 @@
-import { respond, answer, answerInput } from "@/lib/game";
+import { answer, answerInput, requireRoundOwner } from "@/lib/game";
+import { readJson, write } from "@/lib/api";
 export function POST(
   req: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  return respond(async () =>
-    answer((await params).id, answerInput.parse(await req.json())),
-  );
+  return write(req, async (player) => {
+    const { id } = await params;
+    requireRoundOwner(id, player);
+    return answer(id, answerInput.parse(await readJson(req)));
+  });
 }

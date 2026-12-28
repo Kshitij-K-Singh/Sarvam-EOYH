@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
 import { sample, live, type Scenario } from "./scenarios";
-import { enabled } from "./reports";
+import { enabled, reportInput, save } from "./reports";
 import {
   languages,
   type Analysis,
@@ -27,6 +27,7 @@ import { league, practice, createChallenge, shuffle } from "./decks";
 import { offline } from "./baseline";
 
 type Session = {
+  player?: string;
   scenario: Scenario;
   options: ReturnType<typeof settings>;
   expires: number;
@@ -37,6 +38,7 @@ type Session = {
   pending?: Promise<Analysis>;
   variant?: Promise<Clip>;
   pro?: Review["pro"];
+  shared?: ReturnType<typeof save>;
 };
 const host = globalThis as typeof globalThis & {
   kaansenSessions?: Map<string, Session>;
@@ -72,7 +74,10 @@ export const answerInput = z.object({
   level: level.optional(),
   elapsed: z.number().int().min(0).max(3600000).optional(),
 });
-export async function start(input: z.infer<typeof startInput>): Promise<Round> {
+export async function start(
+  input: z.infer<typeof startInput>,
+  player?: string,
+): Promise<Round> {
   const online = hasKey() && !input.samples;
   const mode = input.mode ?? "classic";
   if (mode !== "league" && input.index > 2)
@@ -127,6 +132,7 @@ export async function start(input: z.infer<typeof startInput>): Promise<Round> {
     canAnalyzeLive: online,
   };
   sessions.set(id, {
+    player,
     scenario: s,
     options,
     round,
@@ -147,8 +153,11 @@ function get(id: string) {
     throw new AppError("This round expired. Start it again.", 410);
   return session;
 }
-export function resolveId(id: string) {
-  return z.uuid().safeParse(id).success ? get(id).round.clip.id : id;
+export function requireRoundOwner(id: string, player: string | undefined) {
+  const session = get(id);
+  if (!player || session.player !== player)
+    throw new AppError("This round expired. Start it again.", 410);
+  return session;
 }
 export function answer(id: string, input: z.infer<typeof answerInput>) {
   const session = get(id),
@@ -212,6 +221,14 @@ export function review(id: string): Review {
   if (!result) throw new AppError("Choose an answer first.", 409);
   return { round, result, comparison, analysis, pro };
 }
+export function shareReport(id: string, input: unknown) {
+  const submission = reportInput.parse(input);
+  const session = get(id);
+  return (session.shared ??= save(review(id), submission).catch((error) => {
+    session.shared = undefined;
+    throw error;
+  }));
+}
 export async function analyze(id: string) {
   const session = get(id);
   const { round, result } = review(id);
@@ -228,23 +245,4 @@ export async function analyze(id: string) {
   })().finally(() => {
     session.pending = undefined;
   }));
-}
-export async function respond(fn: () => Promise<unknown>) {
-  try {
-    return Response.json(await fn(), {
-      headers: { "Cache-Control": "no-store" },
-    });
-  } catch (e) {
-    if (e instanceof AppError)
-      return Response.json({ error: e.message }, { status: e.status });
-    if (e instanceof SyntaxError || e instanceof z.ZodError)
-      return Response.json(
-        { error: "Could not read the round or model response. Please retry." },
-        { status: 400 },
-      );
-    return Response.json(
-      { error: "The round could not be loaded. Try again." },
-      { status: 500 },
-    );
-  }
 }

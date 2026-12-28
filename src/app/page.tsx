@@ -57,7 +57,20 @@ const initial: Setup = {
   difficulty: "close",
   adaptive: false,
 };
+let statusRequest: Promise<{ live: boolean }> | undefined;
+function liveStatus() {
+  return (statusRequest ??= fetch("/api/rounds")
+    .then(async (response) => {
+      if (!response.ok) throw Error("Could not load the game status.");
+      return response.json();
+    })
+    .catch((error) => {
+      statusRequest = undefined;
+      throw error;
+    }));
+}
 async function request<T>(url: string, data: object): Promise<T> {
+  if (!url) await liveStatus().catch(() => {});
   const response = await fetch("/api/rounds" + url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -174,8 +187,7 @@ export default function Game() {
   const loading = !round && !error;
   const sample = round?.clip.source === "sample";
   useEffect(() => {
-    fetch("/api/rounds")
-      .then((r) => r.json())
+    liveStatus()
       .then((data) => setConnected(data.live))
       .catch(() => {});
   }, []);

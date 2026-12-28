@@ -7,7 +7,7 @@ create table if not exists public.kaansen_reports (
   verified boolean not null default false
 );
 alter table public.kaansen_reports enable row level security;
-revoke all on public.kaansen_reports from anon,authenticated;
+revoke all on public.kaansen_reports from public,anon,authenticated;
 grant select,insert on public.kaansen_reports to service_role;
 insert into storage.buckets (id,name,public) values ('kaansen-clips','kaansen-clips',false)
-on conflict (id) do nothing;
+on conflict (id) do update set public = false;

@@ -2,36 +2,14 @@ import { fetch, EnvHttpProxyAgent, FormData } from "undici";
 import { z } from "zod";
 import type { Analysis, Difficulty, Round, Result } from "./types";
 import { fingerprint } from "./mix.mjs";
+import { AppError } from "./errors";
+import { reserveSarvamCall } from "./limits";
 
-export class AppError extends Error {
-  constructor(
-    message: string,
-    public status = 503,
-  ) {
-    super(message);
-  }
-}
+export { AppError } from "./errors";
 export class ProAccessError extends AppError {}
 const apiKey = () =>
   process.env.SARVAM_API_KEY?.trim() || process.env.sarvam?.trim();
 export const hasKey = () => Boolean(apiKey());
-// Keep the credential and the usage guard entirely on the server.
-const server = globalThis as typeof globalThis & { kaansenCalls?: number[] };
-function reserveCall() {
-  const limit = Number(process.env.SARVAM_REQUESTS_PER_HOUR ?? 180);
-  const now = Date.now();
-  const calls = (server.kaansenCalls ??= []);
-  while (calls.length && calls[0] <= now - 3600000) calls.shift();
-  if (
-    calls.length >= (Number.isSafeInteger(limit) && limit >= 0 ? limit : 180)
-  ) {
-    throw new AppError(
-      "Live request limit reached. Play samples or try again later.",
-      429,
-    );
-  }
-  calls.push(now);
-}
 let proxy: EnvHttpProxyAgent | undefined;
 async function call(
   endpoint: string,
@@ -43,7 +21,7 @@ async function call(
     throw new AppError(
       "Configure SARVAM_API_KEY on the server to use " + product + ".",
     );
-  reserveCall();
+  reserveSarvamCall();
   const multipart = body instanceof FormData;
   const res = await fetch("https://api.sarvam.ai/" + endpoint, {
     method: "POST",

@@ -1,15 +1,18 @@
 import { z } from "zod";
 import { deliveries } from "@/lib/types";
-import { respond, renderPro } from "@/lib/game";
+import { renderPro, requireRoundOwner } from "@/lib/game";
+import { readJson, write } from "@/lib/api";
 
 export function POST(
   req: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  return respond(async () => {
+  return write(req, async (player) => {
+    const { id } = await params;
+    requireRoundOwner(id, player);
     const { delivery } = z
       .object({ delivery: z.enum(deliveries) })
-      .parse(await req.json());
-    return renderPro((await params).id, delivery);
+      .parse(await readJson(req));
+    return renderPro(id, delivery);
   });
 }

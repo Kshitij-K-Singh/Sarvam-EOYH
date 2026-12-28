@@ -325,8 +325,12 @@ export function Inspector({
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ consent: true, notes }),
     });
-    if (!res.ok)
-      throw Error("Sharing failed. You can still download the report.");
+    if (!res.ok) {
+      const body = await res.json().catch(() => null);
+      throw Error(
+        body?.error || "Sharing failed. You can still download the report.",
+      );
+    }
     update(round.id, { saved: true });
   }
   const replay = result.replays + " replay" + (result.replays === 1 ? "" : "s");

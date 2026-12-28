@@ -15,13 +15,37 @@ Open [localhost:3000](http://localhost:3000). For a production build use `npm ru
 
 This handoff includes 13 WAV samples. If you have a checkout without recordings, install curl and FFmpeg and run `npm run samples`. This fetches the three excerpts and ten language samples from Sarvam. Audio that differs byte-for-byte may need regenerated offline transcripts.
 
+### Docker
+
+Build and run the production image, then open [localhost:3000](http://localhost:3000).
+
+```sh
+docker build -t kaansen .
+docker run --rm -p 127.0.0.1:3000:3000 kaansen
+```
+
+The build downloads the published speech samples and includes them in the image. For live mode, pass `--env-file .env.local` before the image name in `docker run`.
+
+On Render, create a **Web Service** from your Git repo, choose **Docker**, and use the root `Dockerfile`. Leave **Docker Command** blank and set the **Health Check Path** to `/api/rounds`. The server listens on Render’s `PORT`. Add `SARVAM_API_KEY` under **Environment** if you want live mode. [Render’s Docker guide](https://render.com/docs/docker)
+
 ### Live Sarvam mode
 
 Provide a server secret named `sarvam` or `SARVAM_API_KEY`. For local development, copy `.env.example` to `.env.local` and set `SARVAM_API_KEY` there. Restart the server. Use [Sarvam's key management](https://indus.sarvam.ai/key-management) for credentials. Never put a key in the source, client bundle, a NEXT_PUBLIC_ variable or an export.
 
 With a key, opening Play can synthesize the first alert and submitting an answer triggers live analysis. **How to play → Start sample game** switches to the published clips for the rest of the current game, including new sets until you change modes or refresh. You can also select **Use published examples** in Studio. Start with no key for a completely offline game after installation.
 
-Sarvam usage incurs charges. Replaying or downloading a cached clip costs no extra calls. New live challenges and analyses each require multiple requests. The server limits its own outbound Sarvam traffic to 180 requests per rolling hour by default. Change `SARVAM_REQUESTS_PER_HOUR` to suit your credit budget. This limit counts requests across one running process and resets on restart. It is a guard against accidental use. For any public deployment also add authentication, quotas, a provider spending limit and shared storage.
+Sarvam usage incurs charges. Replaying or downloading a cached clip costs no extra calls. A new challenge or analysis can make several Sarvam requests. Every outbound attempt counts toward both server budgets, including attempts that return an error.
+
+| Setting | Default | Scope |
+| --- | --- | --- |
+| `KAANSEN_REQUESTS_PER_PLAYER_PER_MINUTE` | 18 | Combined API writes per browser session in a rolling minute |
+| `KAANSEN_REQUESTS_PER_IP_PER_MINUTE` | 60 | Combined API writes per client IP in a rolling minute |
+| `SARVAM_REQUESTS_PER_HOUR` | 180 | Outbound Sarvam calls across all players in a rolling hour |
+| `SARVAM_REQUESTS_PER_DAY` | 300 | Outbound Sarvam calls across all players in a rolling 24 hours |
+
+For per-IP limits on a public deployment, set `KAANSEN_TRUSTED_IP_HEADER` to a header such as `X-Kaansen-Client-IP`. Configure the reverse proxy to overwrite that header with a single verified client IP and restrict direct access to the app server. IPv6 addresses in the same `/64` share a limit. Without a trusted IP header, requests share the IP budget as a group. Audio and report reads have a separate limit of 240 per address or fallback group per rolling minute.
+
+Requests over a limit return HTTP `429` with `Retry-After` in seconds. Set either Sarvam budget to `0` to disable outbound calls. Request counters live in memory for one Node process and reset on restart. With multiple replicas, each has its own budget. These settings cap request counts, so charges can vary with the Sarvam operation.
 
 ## Play the demo
 
@@ -56,11 +80,11 @@ A recognition mismatch is a prompt for human review. Prism's displayed probabili
 
 ## Architecture
 
-Next.js App Router, React and TypeScript run on one Node process with writable local disk. The browser uses WaveSurfer to draw the decoded waveform. The server stores a bounded set of rounds for one hour or until restart. The player history and unsaved notes live in the browser tab. Refreshing starts a fresh game.
+Next.js App Router, React and TypeScript run on one Node process with writable local disk. The browser uses WaveSurfer to draw the decoded waveform. The server stores a bounded set of rounds for one hour or until restart and ties them to an HTTP-only browser session cookie. API clients must retain the cookie from round creation for later round actions, blind clips and reports. Production uses a `Secure` cookie, so serve the app over HTTPS. The player history and unsaved notes live in the browser tab. Refreshing starts a fresh game.
 
 | Route | Role |
 | --- | --- |
-| GET /api/rounds | Returns whether a live key is configured. |
+| GET /api/rounds | Returns whether a live key is configured and initializes the player session. |
 | POST /api/rounds | Creates a round. Returns its ID, clip, question and choices. |
 | GET /api/clips/[id] | Serves the original or requested scene and level as a WAV. |
 | POST /api/rounds/[id]/answer | Locks the first answer and mix. Reveals the script and target. |

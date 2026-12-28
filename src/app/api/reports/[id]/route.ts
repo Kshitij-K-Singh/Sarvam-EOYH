@@ -1,11 +1,19 @@
-import { review, respond } from "@/lib/game";
-import { save } from "@/lib/reports";
+import { requireRoundOwner, review, shareReport } from "@/lib/game";
+import { getPlayer, readJson, respond, write } from "@/lib/api";
+import { limitRequest } from "@/lib/limits";
 type Context = { params: Promise<{ id: string }> };
-export function GET(_: Request, { params }: Context) {
-  return respond(async () => review((await params).id));
+export function GET(req: Request, { params }: Context) {
+  return respond(async () => {
+    limitRequest(req, "read");
+    const { id } = await params;
+    requireRoundOwner(id, getPlayer(req));
+    return review(id);
+  });
 }
-export function POST(request: Request, { params }: Context) {
-  return respond(async () =>
-    save(review((await params).id), await request.json()),
-  );
+export function POST(req: Request, { params }: Context) {
+  return write(req, async (player) => {
+    const { id } = await params;
+    requireRoundOwner(id, player);
+    return shareReport(id, await readJson(req));
+  });
 }

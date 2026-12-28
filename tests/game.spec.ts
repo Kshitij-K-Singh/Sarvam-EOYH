@@ -1,17 +1,19 @@
 import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 for (const width of [1440, 390, 320]) {
   test("three rounds, review and replay at " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: width > 600 ? 900 : 844 });
     const errors: string[] = [];
     page.on("pageerror", (err) => errors.push(err.message));
-    await page.route("**/api/rounds", (route) =>
-      route.continue({
+    await page.route("**/api/rounds", (route) => {
+      if (route.request().method() !== "POST") return route.continue();
+      return route.continue({
         postData: JSON.stringify({
           ...route.request().postDataJSON(),
           samples: true,
         }),
-      }),
-    );
+      });
+    });
     await page.goto("/");
     const play = page.getByRole("button", { name: "Play audio", exact: true });
     await expect(play).toBeEnabled({ timeout: 15000 });
@@ -27,7 +29,7 @@ for (const width of [1440, 390, 320]) {
     await page.getByText("Got it").click();
     await page.getByText("₹12,450").click();
     await expect(
-      page.getByText("Play the clip before answering"),
+      page.getByText("Play this clip before answering"),
     ).toBeVisible();
     for (let i = 0; i < 3; i++) {
       await expect(play).toBeEnabled();
@@ -47,9 +49,9 @@ for (const width of [1440, 390, 320]) {
           fullPage: true,
         });
         await page.getByText("Inspect clip").click();
-        await expect(page.locator(".details").first()).toContainText(
-          "1 replay before",
-        );
+        await expect(
+          page.getByText(/^1 replay before answering/),
+        ).toBeVisible();
         await expect(play).toBeEnabled();
         await page.getByLabel("Toggle slow playback").click();
         await play.click();
@@ -60,12 +62,16 @@ for (const width of [1440, 390, 320]) {
         });
         const downloaded = page.waitForEvent("download");
         await page.getByText("WAV", { exact: true }).click();
-        expect((await downloaded).suggestedFilename()).toContain("payment.wav");
+        expect((await downloaded).suggestedFilename()).toBe(
+          "kaansen-payment-quiet.wav",
+        );
         await page.getByText("Back to game").click();
       }
       await page.getByText(i === 2 ? "See score" : "Next round").click();
     }
-    await expect(page.getByText("2 out of 3")).toBeVisible();
+    await expect(
+      page.locator(".scores > div").first().getByText("2 / 3", { exact: true }),
+    ).toBeVisible();
     await page.getByText("Play again").click();
     await expect(play).toBeEnabled();
     expect(errors).toEqual([]);
@@ -79,8 +85,20 @@ test("comparison UI using controlled API responses", async ({ page }) => {
     model: "Test model",
     ms: 100,
   };
-  await page.route("**/api/rounds", (r) =>
-    r.fulfill({
+  const result = {
+    chosen: 2,
+    answer: 2,
+    replays: 0,
+    scene: "quiet",
+    level: 0,
+    code: "hi",
+    script: "आपको ₹1,111 प्राप्त हुए हैं।",
+    alternative: "आपको एक हज़ार एक सौ ग्यारह रुपये प्राप्त हुए हैं।",
+  };
+  await page.route("**/api/rounds", (r) => {
+    if (r.request().method() === "GET")
+      return r.fulfill({ json: { live: true } });
+    return r.fulfill({
       json: {
         id: "controlled",
         clip,
@@ -90,21 +108,13 @@ test("comparison UI using controlled API responses", async ({ page }) => {
         question: "How much did you hear?",
         choices: ["₹1,011", "₹1,101", "₹1,111", "₹11,111"],
       },
-    }),
-  );
+    });
+  });
   await page.route("**/api/rounds/controlled/answer", (r) =>
-    r.fulfill({
-      json: {
-        chosen: 2,
-        answer: 2,
-        replays: 0,
-        script: "आपको ₹1,111 प्राप्त हुए हैं।",
-        alternative: "आपको एक हज़ार एक सौ ग्यारह रुपये प्राप्त हुए हैं।",
-      },
-    }),
+    r.fulfill({ json: result }),
   );
   await page.route("**/api/rounds/controlled/compare", (r) =>
-    r.fulfill({ json: { ...clip, id: "rail" } }),
+    r.fulfill({ json: { comparison: { ...clip, id: "rail" }, result } }),
   );
   await page.goto("/");
   await page.getByLabel("Play audio").click();
@@ -122,9 +132,8 @@ test("comparison UI using controlled API responses", async ({ page }) => {
   await expect(players.first()).toHaveAttribute("aria-label", "Play audio");
   await page.getByRole("textbox").fill("Test observation");
   const file = page.waitForEvent("download");
-  await page.getByText("Export round as JSON").click();
-  const body = await (await file).createReadStream();
-  const data = await new Response(body as unknown as BodyInit).json();
+  await page.getByRole("button", { name: "Export JSON" }).click();
+  const data = JSON.parse(await readFile(await (await file).path(), "utf8"));
   expect(data.notes).toBe("Test observation");
   expect(data.verified).toBe(false);
   expect(data.comparison.id).toBe("rail");

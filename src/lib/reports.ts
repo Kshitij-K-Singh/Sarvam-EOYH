@@ -5,13 +5,13 @@ import type { Review } from "./types";
 import { AppError, clipPath } from "./speech";
 export const enabled = () =>
   !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
-const submission = z.object({
+export const reportInput = z.object({
   consent: z.literal(true),
   notes: z.string().trim().max(1000),
 });
 let agent: EnvHttpProxyAgent | undefined;
 export async function save(review: Review, input: unknown) {
-  const { notes } = submission.parse(input);
+  const { notes } = reportInput.parse(input);
   if (!enabled()) throw new AppError("Report sharing is disabled.", 403);
   const base = new URL(process.env.SUPABASE_URL!);
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -32,6 +32,7 @@ export async function save(review: Review, input: unknown) {
       signal: AbortSignal.timeout(12000),
       dispatcher: (agent ??= new EnvHttpProxyAgent()),
     });
+    await response.body?.cancel();
     if (!response.ok)
       throw new AppError(
         "Could not save the report. Export a local copy instead.",
