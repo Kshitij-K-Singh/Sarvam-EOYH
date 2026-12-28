@@ -49,7 +49,7 @@ Requests over a limit return HTTP `429` with `Retry-After` in seconds. Set eithe
 
 ## Play the demo
 
-Watch the [90-second Kaansen demo video](demo/Kaansen.mp4). It follows a live listening game through Noise Arena, Voice DNA, Challenge Studio and a blind Language League round.
+https://github.com/user-attachments/assets/b74d782a-56b0-4420-94be-d05c835a63dc
 
 1. **Play** loads three rounds. Press Space or tap play. Use the four choices or A–D. The first submitted answer locks. The replay arrow returns to the start.
 2. **Noise Arena** mixes the voice with a station, traffic or market at 25%, 50%, 75% or 100%. Changing the mix requires another listen. The app, recognizer and report all use the same deterministic WAV. Percentages are control positions, independent of system volume.
